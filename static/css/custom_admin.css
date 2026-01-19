@@ -1,0 +1,164 @@
+/* ===== Clean Blue Baseline for Django Admin ===== */
+
+/* Header bar */
+#header {
+    background-color: #143D86 !important; /* deep blue */
+    color: #FFFFFF !important;
+    padding: 10px 16px !important;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.15) !important;
+}
+#header a {
+    color: #E6F0FF !important;
+    font-weight: 600 !important;
+}
+#header a:hover {
+    color: #FFFFFF !important;
+}
+
+/* Site title in header */
+#site-name {
+    color: #FFFFFF !important;
+    font-size: 20px !important;
+    font-weight: 700 !important;
+}
+
+/* Breadcrumbs */
+div.breadcrumbs {
+    background-color: #2A62C8 !important; /* medium blue */
+    color: #FFFFFF !important;
+    padding: 6px 12px !important;
+}
+div.breadcrumbs a {
+    color: #E6F0FF !important;
+}
+div.breadcrumbs a:hover {
+    color: #FFFFFF !important;
+}
+
+/* Sidebar: keep structure, just improve hover */
+#nav-sidebar {
+    background-color: #ffffff !important; /* dark navy */
+    color: #C7D2FE !important;            /* light indigo text */
+    border-right: 1px solid #143D86 !important;
+}
+#nav-sidebar .app-list .model-row a {
+    color: #C7D2FE !important;
+}
+#nav-sidebar .app-list .model-row a:hover {
+    color: #FFFFFF !important;
+    background-color: #143D86 !important;
+}
+
+/* Main content background and cards */
+#content {
+    background-color: #F8FAFC !important; /* light, clean */
+}
+.module {
+    background-color: #FFFFFF !important;
+    border: 1px solid #E5E7EB !important;
+    border-radius: 6px !important;
+}
+
+/* Tables */
+.change-list .results table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+}
+.change-list .results thead th {
+    background-color: #00e1ff !important;
+    color: #FFFFFF !important;
+    padding: 8px !important;
+}
+.change-list .results tbody td {
+    border-bottom: 1px solid #E5E7EB !important;
+    padding: 8px !important;
+}
+
+/* Primary actions (Save) */
+.submit-row .default,
+input[type=submit].default,
+.button.default {
+    background-color: #2563EB !important; /* primary blue */
+    color: #FFFFFF !important;
+    border: none !important;
+    border-radius: 4px !important;
+    padding: 8px 14px !important;
+}
+.submit-row .default:hover,
+input[type=submit].default:hover,
+.button.default:hover {
+    background-color: #1D4ED8 !important; /* darker on hover */
+}
+
+/* Secondary actions */
+.button,
+input[type=submit],
+a.button {
+    border-radius: 4px !important;
+    padding: 6px 12px !important;
+}
+
+/* Delete actions */
+a.deletelink,
+input[type=submit].deletelink {
+    background-color: #DC2626 !important;
+    color: #FFFFFF !important;
+}
+a.deletelink:hover,
+input[type=submit].deletelink:hover {
+    background-color: #B91C1C !important;
+}
+
+/* Forms */
+fieldset.module {
+    border: 1px solid #CBD5E1 !important;
+    border-radius: 6px !important;
+    background-color: #FFFFFF !important;
+    padding: 12px !important;
+}
+.inline-group {
+    background-color: #F1F5F9 !important;
+    border-radius: 6px !important;
+    padding: 10px !important;
+}
+
+/* Footer */
+#footer {
+    background-color: #143D86 !important;
+    color: #FFFFFF !important;
+    padding: 8px !important;
+    text-align: center !important;
+    font-size: 12px !important;
+}
+
+/* ===== Sidebar Section Headers (e.g. ACCOUNTS, ADMIN INTERFACE) ===== */
+
+/* Entire sidebar background */
+#nav-sidebar {
+    background-color: #ffffff !important; /* dark navy */
+    color: #C7D2FE !important;
+}
+
+/* Section headers like "ACCOUNTS", "ADMIN INTERFACE" */
+#nav-sidebar .app-label {
+    background-color: #0044ff !important; /* deep blue */
+    color: #FFFFFF !important;
+    font-weight: bold;
+    padding: 8px 12px;
+    margin-bottom: 4px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Sidebar links under each section */
+#nav-sidebar .model-row a {
+    color: #93C5FD !important; /* light blue */
+    padding: 6px 12px;
+    display: block;
+}
+#nav-sidebar .model-row a:hover {
+    background-color: #2563EB !important; /* bright blue hover */
+    color: #FFFFFF !important;
+    border-radius: 4px;
+}

@@ -1,0 +1,89 @@
+# catuc/asgi.py
+import os
+
+# Configure Django settings FIRST
+os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'catuc.settings')
+
+from django.core.asgi import get_asgi_application
+from channels.routing import ProtocolTypeRouter, URLRouter
+from channels.security.websocket import AllowedHostsOriginValidator
+
+# Initialize Django ASGI application early
+django_asgi_app = get_asgi_application()
+
+# Import routing modules AFTER settings are loaded
+import messaging.routing
+import social.routing
+
+# Combine WebSocket URL patterns
+websocket_urlpatterns = []
+websocket_urlpatterns.extend(messaging.routing.websocket_urlpatterns)
+websocket_urlpatterns.extend(social.routing.websocket_urlpatterns)
+
+# Custom middleware that allows optional authentication
+from channels.middleware import BaseMiddleware
+
+class OptionalAuthMiddleware(BaseMiddleware):
+    """Middleware that tries to authenticate but allows anonymous connections"""
+
+    async def __call__(self, scope, receive, send):
+        scope['user'] = None
+        print(f"🔧 Middleware called for {scope.get('type', 'unknown')}")
+        
+        # Debug: Print all headers
+        headers = dict(scope.get('headers', []))
+        print("🔧 Headers received:")
+        for key, value in headers.items():
+            key_str = key.decode() if isinstance(key, bytes) else str(key)
+            value_str = value.decode() if isinstance(value, bytes) else str(value)
+            print(f"  {key_str}: {value_str[:50]}...")
+        
+        # Query string token
+        query_string = scope.get('query_string', b'').decode()
+        print(f"🔧 Query string: {query_string}")
+        
+        if 'token=' in query_string:
+            import urllib.parse
+            params = urllib.parse.parse_qs(query_string)
+            token = params.get('token', [None])[0]
+            if token:
+                print(f"🔧 Found token in query string: {token[:20]}...")
+                from django.contrib.auth import get_user_model
+                from rest_framework.authtoken.models import Token
+                try:
+                    token_obj = Token.objects.get(key=token)
+                    scope['user'] = token_obj.user
+                    print(f"🔧 Authenticated as: {token_obj.user.username}")
+                except Token.DoesNotExist:
+                    print(f"🔧 Token not found in database")
+                    pass
+
+        # Authorization header
+        for key, value in headers.items():
+            if isinstance(key, bytes) and key.decode().lower() == 'authorization':
+                auth_header = value.decode() if isinstance(value, bytes) else str(value)
+                print(f"🔧 Authorization header: {auth_header[:50]}...")
+                if auth_header.startswith('Token '):
+                    token = auth_header[6:]
+                    print(f"🔧 Found token in header: {token[:20]}...")
+                    from django.contrib.auth import get_user_model
+                    from rest_framework.authtoken.models import Token
+                    try:
+                        token_obj = Token.objects.get(key=token)
+                        scope['user'] = token_obj.user
+                        print(f"🔧 Authenticated as: {token_obj.user.username}")
+                    except Token.DoesNotExist:
+                        print(f"🔧 Token not found in database")
+                        pass
+
+        print(f"🔧 Final user: {scope['user'].username if scope['user'] else 'Anonymous'}")
+        return await super().__call__(scope, receive, send)
+
+application = ProtocolTypeRouter({
+    "http": django_asgi_app,
+    "websocket": AllowedHostsOriginValidator(
+        OptionalAuthMiddleware(
+            URLRouter(websocket_urlpatterns)
+        )
+    ),
+})
